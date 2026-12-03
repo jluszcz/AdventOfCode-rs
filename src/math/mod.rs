@@ -1,7 +1,9 @@
 use anyhow::anyhow;
 use anyhow::bail;
 use std::cmp::{max, min};
+use std::collections::HashMap;
 use std::fmt::{Debug, Display, Formatter};
+use std::hash::Hash;
 use std::ops::{Add, Div, Mul, Rem, Sub};
 use std::str::FromStr;
 
@@ -245,9 +247,32 @@ where
     a / greatest_common_divisor(a, b) * b
 }
 
+/// Counts how often each distinct item occurs, returning `(item, count)` pairs in no particular
+/// order — sort the result by whichever key the caller needs.
+pub fn ids_by_frequency<T: Eq + Hash>(ids: &[T]) -> Vec<(&T, usize)> {
+    let mut frequency_map: HashMap<&T, usize> = HashMap::new();
+    for id in ids {
+        *frequency_map.entry(id).or_default() += 1;
+    }
+    frequency_map.into_iter().collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_ids_by_frequency() {
+        let ids = ["a", "b", "a", "c", "a", "b"];
+        let mut counts = ids_by_frequency(&ids);
+        counts.sort();
+        assert_eq!(counts, vec![(&"a", 3), (&"b", 2), (&"c", 1)]);
+    }
+
+    #[test]
+    fn test_ids_by_frequency_empty() {
+        assert!(ids_by_frequency::<u32>(&[]).is_empty());
+    }
 
     #[test]
     fn test_least_common_multiple() {

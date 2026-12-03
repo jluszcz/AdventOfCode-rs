@@ -265,6 +265,23 @@ assert_eq!(least_common_multiple(48u64, 18u64), 144);
 
 `least_common_multiple(0, 0)` panics — it divides by `gcd(0, 0)`, which is zero.
 
+#### `ids_by_frequency(ids) -> Vec<(&T, usize)>`
+
+Counts how often each distinct item occurs. The pairs come back in no particular order, so sort them by
+whatever the puzzle needs. Generic over any `T: Eq + Hash`.
+
+```rust
+use std::cmp::Reverse;
+use aoc_util::math::ids_by_frequency;
+
+let ids = ["7", "3", "7", "9", "7", "3"];
+let mut counts = ids_by_frequency(&ids);
+
+// Most common first; ties broken by id
+counts.sort_by_key(|&(id, count)| (Reverse(count), id));
+assert_eq!(counts, vec![(&"7", 3), (&"3", 2), (&"9", 1)]);
+```
+
 ---
 
 ### `logging`
