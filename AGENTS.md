@@ -22,8 +22,8 @@ repos via a path dependency (`aoc_util = { path = "../AdventOfCode-rs" }`). Two 
 - **`src/grid/mod.rs`** — `Grid<T>` (a `Vec<Vec<T>>` newtype that `Deref`s to `[Vec<T>]` and indexes by `Point`),
   `Direction`, `Neighbor`, the `neighbors` / `neighbor_in_direction` helpers, and `print_grid`.
 - **`src/math/mod.rs`** — `two_dimensional::Point<T = usize>` and `three_dimensional::Point<T = usize>` (with
-  `distance` and `manhattan_distance`), `MinMax<T>` (built via `FromIterator`), `greatest_common_divisor`, and
-  `least_common_multiple`. The `ToF64` trait bounds the floating-point distance methods.
+  `distance` and `manhattan_distance`), `MinMax<T>` (built via `FromIterator`), `greatest_common_divisor`,
+  `least_common_multiple`, and `ids_by_frequency`. The `ToF64` trait bounds the floating-point distance methods.
 - **`src/logging/mod.rs`** — `env_logger` setup. `init_test_logger()` is public; `init_logger()` is `pub(crate)` and
   reached through `init()`.
 
