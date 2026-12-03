@@ -14,7 +14,7 @@ use std::io::{BufRead, BufReader};
 use std::path::Path;
 use std::str::FromStr;
 
-use anyhow::{Result, anyhow};
+use anyhow::{Context, Result, anyhow};
 use clap::Parser;
 use log::{LevelFilter, trace};
 
@@ -86,12 +86,29 @@ fn test_input() -> Result<Vec<String>> {
 }
 
 fn read_lines(path: impl AsRef<Path>) -> Result<Vec<String>> {
-    let reader = BufReader::new(File::open(path.as_ref())?);
+    let path = path.as_ref();
+    let file = File::open(path).with_context(|| format!("failed to open {}", path.display()))?;
+    let reader = BufReader::new(file);
     let mut lines = Vec::new();
-    for line in reader.lines() {
-        let line = line?;
+    for (i, line) in reader.lines().enumerate() {
+        let line =
+            line.with_context(|| format!("failed to read {} line {}", path.display(), i + 1))?;
         trace!("{}", line);
         lines.push(line);
     }
     Ok(lines)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn read_lines_missing_file_names_path() {
+        let err = read_lines("does/not/exist").unwrap_err();
+        assert!(
+            format!("{err:#}").contains("does/not/exist"),
+            "error should name the path: {err:#}"
+        );
+    }
 }
