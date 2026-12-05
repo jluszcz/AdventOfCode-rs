@@ -16,7 +16,7 @@ use std::str::FromStr;
 
 use anyhow::{Context, Result, anyhow};
 use clap::Parser;
-use log::{LevelFilter, trace};
+use log::{LevelFilter, debug, trace};
 
 const INPUT_PATH: &str = "input/input";
 const TEST_INPUT_PATH: &str = "input/example";
@@ -96,6 +96,7 @@ fn read_lines(path: impl AsRef<Path>) -> Result<Vec<String>> {
         trace!("{}", line);
         lines.push(line);
     }
+    debug!("Read {} lines from {}", lines.len(), path.display());
     Ok(lines)
 }
 
