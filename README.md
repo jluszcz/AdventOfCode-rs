@@ -304,6 +304,21 @@ fn my_test() -> anyhow::Result<()> {
 
 ---
 
+## Starting a new year
+
+```sh
+scripts/new-year.sh          # this year
+scripts/new-year.sh 2027     # a specific year
+scripts/new-year.sh -n       # create and check it locally, without touching GitHub
+```
+
+Creates `AdventOfCode<year>` next to this repo, with a stub crate per day, then creates the GitHub repo and configures
+it with `new-repo.sh` from [github-utils](https://github.com/jluszcz/github-utils). This repo must be in a directory
+named `AdventOfCode-rs`, with `github-utils` checked out next to it. Publishing needs `gh` (with the `gh-actions-lock`
+extension) and the 1Password CLI signed in.
+
+---
+
 ## Development
 
 ```sh
