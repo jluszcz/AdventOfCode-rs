@@ -1,8 +1,7 @@
 //! Shared utilities for Advent of Code solutions.
 //!
 //! The README is included here so its examples are compiled and run by
-//! `cargo test` — they had drifted from the code precisely because nothing
-//! checked them.
+//! `cargo test`, which keeps them from drifting from the code.
 #![doc = include_str!("../README.md")]
 
 pub mod grid;
